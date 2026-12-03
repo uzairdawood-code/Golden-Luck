@@ -1,570 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#090d16" />
-<title>Golden Luck Pass — For Sundas</title>
-<meta name="description" content="A golden scratch-off luck ticket for Sundas's first exam on December 7." />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abyssal Drift — For Sundas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    body {
+      width: 100vw;
+      height: 100svh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #072638 0%, #020b14 65%, #010408 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #d8f8ff;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-<style>
-:root{
-  --bg0:#090d16;
-  --bg1:#162038;
-  --gold:#e8c574;
-  --gold-soft:#f5dfb0;
-  --gold-deep:#b8860b;
-  --cream:#fbf6ec;
-  --bronze:#8a6a1f;
-  --ink:#3d2f10;
-  --ease:cubic-bezier(.22,.61,.36,1);
-}
+    canvas#ocean {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
 
-*,*::before,*::after{box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;}
-body{
-  min-height:100vh;
-  min-height:100svh;
-  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color:#e9edf6;
-  background:radial-gradient(135% 105% at 50% -12%, var(--bg1) 0%, #10182c 42%, var(--bg0) 100%) fixed, var(--bg0);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  line-height:1.6;
-}
-body::after{
-  content:"";
-  position:fixed;inset:0;pointer-events:none;z-index:1;
-  background:
-    radial-gradient(58% 40% at 50% 4%, rgba(232,197,116,.10), transparent 70%),
-    radial-gradient(130% 110% at 50% 50%, transparent 55%, rgba(3,5,11,.7) 100%);
-}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
-#confetti{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;}
+    .hud {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
 
-.shell{
-  position:relative;z-index:2;
-  min-height:100svh;
-  width:100%;max-width:560px;
-  margin:0 auto;
-  padding:clamp(30px,7vw,60px) clamp(16px,4.5vw,28px) clamp(40px,8vw,72px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(18px,4vw,28px);
-}
+    .title-block span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #5eead4;
+      opacity: 0.8;
+    }
 
-/* ---------- header ---------- */
-.masthead{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;}
-.eyebrow{
-  display:inline-flex;align-items:center;max-width:100%;
-  font-size:clamp(.58rem,2vw,.7rem);font-weight:600;
-  letter-spacing:.32em;text-transform:uppercase;text-indent:.32em;
-  color:var(--gold);
-  padding:.6em 1.3em;border:1px solid rgba(232,197,116,.28);border-radius:999px;
-  background:rgba(16,24,44,.55);
-  box-shadow:0 0 26px rgba(232,197,116,.10), inset 0 1px 0 rgba(245,223,176,.10);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-h1{
-  margin:0;
-  font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;
-  font-size:clamp(2.5rem,11vw,3.9rem);line-height:1;letter-spacing:.015em;
-  background:linear-gradient(176deg,#fdf3dd 4%,var(--gold-soft) 34%,var(--gold) 64%,#c29a4c 100%);
-  -webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 6px 28px rgba(232,197,116,.25));
-  padding:0 .05em .05em;
-}
-.subtitle{
-  margin:0;
-  font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
-  font-size:clamp(1.05rem,4vw,1.35rem);color:rgba(245,223,176,.85);letter-spacing:.04em;
-}
+    .title-block h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: #e0fbfc;
+      letter-spacing: 0.03em;
+    }
 
-/* ---------- ticket ---------- */
-.ticket{
-  --frame:10px;
-  width:min(440px,100%);
-  padding:var(--frame);
-  border-radius:20px;
-  background:linear-gradient(160deg,#f6e3a8 0%,#d9b45c 28%,#a87f2e 52%,#e9cd82 76%,#c39a3f 100%);
-  box-shadow:
-    0 0 0 1px rgba(245,223,176,.30),
-    0 34px 90px -32px rgba(0,0,0,.95),
-    0 0 70px -18px rgba(232,197,116,.38);
-}
-.ticket-inner{
-  --ipad:clamp(20px,6vw,30px);
-  position:relative;
-  background:
-    radial-gradient(rgba(0,0,0,.030) 1px, transparent 1.3px) 0 0/7px 7px,
-    var(--cream);
-  border-radius:12px;
-  padding:var(--ipad);
-  box-shadow:inset 0 0 0 1px rgba(176,141,63,.35);
-  color:var(--ink);
-}
-#foil{
-  position:absolute;inset:0;width:100%;height:100%;
-  z-index:3;border-radius:12px;
-  cursor:crosshair;touch-action:none;
-  transition:opacity 1s ease .1s;
-}
-#foil.done{opacity:0;pointer-events:none;}
-#foil:focus{outline:2px dashed rgba(138,106,31,.7);outline-offset:-6px;}
+    .sound-btn {
+      pointer-events: auto;
+      background: rgba(94, 234, 212, 0.08);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #99f6e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
 
-.t-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(12px,3vw,16px);}
-.t-top{
-  display:flex;justify-content:space-between;gap:10px;
-  font-size:.58rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-  color:#9a7c33;
-  border-bottom:1px solid rgba(154,124,51,.35);
-  padding-bottom:10px;
-}
-.badge{
-  align-self:flex-start;
-  display:inline-flex;align-items:center;gap:.5em;
-  font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-  color:#7c5f1c;
-  border:1px solid #c9a24a;border-radius:999px;
-  background:rgba(232,197,116,.20);
-  padding:.5em 1.1em;
-}
-.t-heading{
-  margin:0;
-  font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;
-  font-size:clamp(1.85rem,8vw,2.45rem);line-height:1.08;color:var(--ink);
-  letter-spacing:.01em;
-}
-.t-msg{
-  margin:0;
-  font-size:clamp(.9rem,3.4vw,.98rem);font-weight:400;line-height:1.78;
-  color:#55492e;text-wrap:pretty;overflow-wrap:break-word;
-}
-.divider{display:flex;align-items:center;gap:12px;margin:2px 0;}
-.divider i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(176,141,63,.65),transparent);}
-.divider span{color:#b8860b;font-size:.8rem;}
-.couplet{
-  margin:0;
-  font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;
-  font-size:clamp(1.08rem,4.6vw,1.32rem);line-height:1.6;
-  color:#7a5c1e;letter-spacing:.01em;text-wrap:pretty;overflow-wrap:break-word;
-}
-.couplet span{display:block;}
-.couplet span + span{text-indent:clamp(0px,2.5vw,20px);}
+    .sound-btn:hover {
+      background: rgba(94, 234, 212, 0.18);
+      border-color: #5eead4;
+    }
 
-/* perforation + voucher */
-.perf{
-  position:relative;
-  margin:6px calc(-1 * var(--ipad)) 0;
-  border-top:2px dashed rgba(154,124,51,.6);
-  padding-top:clamp(14px,3.4vw,18px);
-  display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;
-}
-.perf::before,.perf::after{
-  content:"";position:absolute;top:-12px;
-  width:22px;height:22px;border-radius:50%;
-  background:#0a0e1a;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.65), 0 0 0 1px rgba(232,197,116,.18);
-}
-.perf::before{left:calc(-1 * var(--ipad) - 15px);}
-.perf::after{right:calc(-1 * var(--ipad) - 15px);}
-.v-label{
-  margin:0;
-  font-size:.6rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;text-indent:.24em;
-  color:#9a7c33;
-}
-.v-text{
-  margin:0;
-  font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;
-  font-size:clamp(1.2rem,5vw,1.45rem);line-height:1.3;color:var(--ink);
-}
+    .whisper-box {
+      position: fixed;
+      bottom: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 480px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
 
-/* content pop when revealed */
-.ticket-inner.armed .pop{opacity:0;}
-.ticket-inner.revealed .pop{animation:popIn .8s var(--ease) both;animation-delay:var(--d,0s);}
-@keyframes popIn{
-  from{opacity:0;transform:translateY(14px) scale(.98);}
-  to{opacity:1;transform:none;}
-}
+    .whisper-box.hidden {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+    }
 
-/* ---------- caption + reset ---------- */
-.caption{
-  margin:0;text-align:center;
-  font-size:clamp(.72rem,2.4vw,.8rem);font-weight:300;letter-spacing:.06em;
-  color:rgba(167,178,201,.8);
-  transition:color .5s var(--ease);
-  max-width:42ch;
-}
-.reset-btn{
-  appearance:none;-webkit-appearance:none;cursor:pointer;
-  font-family:inherit;
-  display:inline-flex;align-items:center;gap:.55em;
-  padding:.8em 1.6em;border-radius:999px;
-  border:1px solid rgba(232,197,116,.55);
-  background:linear-gradient(170deg,rgba(232,197,116,.18),rgba(232,197,116,.05));
-  color:var(--gold-soft);
-  font-size:.78rem;font-weight:600;letter-spacing:.08em;
-  box-shadow:0 14px 34px -18px rgba(232,197,116,.6), inset 0 1px 0 rgba(245,223,176,.22);
-  opacity:0;transform:translateY(10px);pointer-events:none;
-  transition:opacity .55s var(--ease), transform .55s var(--ease), background .3s, box-shadow .3s, color .3s;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-}
-.reset-btn.show{opacity:1;transform:none;pointer-events:auto;}
-.reset-btn:hover,.reset-btn:focus-visible{
-  background:linear-gradient(170deg,rgba(232,197,116,.34),rgba(232,197,116,.12));
-  color:#fff7e6;outline:none;
-  box-shadow:0 18px 40px -18px rgba(232,197,116,.85), inset 0 1px 0 rgba(245,223,176,.3);
-}
-.reset-btn:active{transform:translateY(-1px) scale(.98);}
+    .whisper-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 4vw, 1.65rem);
+      line-height: 1.45;
+      color: #ccfbf1;
+      text-shadow: 0 0 24px rgba(45, 212, 191, 0.65);
+    }
 
-.foot{
-  margin:0;text-align:center;
-  font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;
-  font-size:clamp(.92rem,3vw,1.08rem);
-  color:rgba(245,223,176,.68);letter-spacing:.03em;
-}
-
-.visually-hidden{
-  position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
-  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
-}
-
-::selection{background:rgba(232,197,116,.32);color:#fff8e9;}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
-  .ticket-inner.armed .pop{opacity:1;}
-}
-</style>
+    .whisper-sub {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(153, 246, 228, 0.55);
+    }
+  </style>
 </head>
-
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="confetti" aria-hidden="true"></canvas>
+  <canvas id="ocean"></canvas>
 
-<main class="shell">
-
-  <header class="masthead">
-    <span class="eyebrow">Paper One &bull; December 7, 2026</span>
-    <h1>Golden Luck Pass</h1>
-    <p class="subtitle">&mdash; For Sundas &mdash;</p>
-  </header>
-
-  <article class="ticket" id="ticket" aria-label="Golden Luck scratch-off ticket">
-    <div class="ticket-inner" id="ticketInner">
-
-      <div class="t-body">
-        <div class="t-top pop" style="--d:.02s">
-          <span>Golden Luck Pass</span>
-          <span>N&ordm; 071226</span>
-        </div>
-
-        <span class="badge pop" style="--d:.08s">&#10022; Official Good Luck Charm &#10022;</span>
-
-        <h2 class="t-heading pop" style="--d:.14s">Best of Luck, Sundas!</h2>
-
-        <p class="t-msg pop" style="--d:.20s">Walk into your December 7 paper with complete calm and confidence. You have worked hard for this&mdash;trust your mind, stay steady, and shine.</p>
-
-        <div class="divider pop" style="--d:.26s" aria-hidden="true"><i></i><span>&#10022;</span><i></i></div>
-
-        <p class="couplet pop" style="--d:.32s">
-          <span>Mehnat aur sabr ka phal hamesha roshan hota hai,</span>
-          <span>Har imtehaan mein tumhara hosla sab se buland hota hai.</span>
-        </p>
-
-        <div class="perf pop" style="--d:.40s">
-          <p class="v-label">Post-Paper Celebration Voucher</p>
-          <p class="v-text">1x Coffee &amp; Dessert Treat on Me</p>
-        </div>
-      </div>
-
-      <canvas id="foil" tabindex="0" role="button"
-        aria-label="Gold foil scratch area. Scratch with pointer, or press Enter to reveal the good luck message instantly."></canvas>
+  <div class="hud">
+    <div class="title-block">
+      <span>Midnight Sanctuary</span>
+      <h1>For Sundas</h1>
     </div>
-  </article>
+    <button class="sound-btn" id="soundToggle">Sound: Off</button>
+  </div>
 
-  <p class="caption" id="caption">Rub the gold foil with your finger or mouse to reveal your December 7 luck &#10022;</p>
+  <div class="whisper-box" id="whisperBox">
+    <p class="whisper-text" id="whisperText">Touch the water to wake the light...</p>
+    <div class="whisper-sub" id="whisperSub">Drag anywhere across the deep</div>
+  </div>
 
-  <button class="reset-btn" id="resetBtn" type="button">&#8635;&#65039; Re-coat Gold Foil</button>
+  <script>
+    const canvas = document.getElementById("ocean");
+    const ctx = canvas.getContext("2d");
+    const whisperBox = document.getElementById("whisperBox");
+    const whisperText = document.getElementById("whisperText");
+    const whisperSub = document.getElementById("whisperSub");
+    const soundToggle = document.getElementById("soundToggle");
 
-  <p class="foot">Keep this ticket close on December 7 &#10022;</p>
-
-  <p class="visually-hidden" id="live" aria-live="polite"></p>
-</main>
-
-<script>
-(function(){
-  "use strict";
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ================= STARFIELD ================= */
-  var sky = document.getElementById('sky'), sctx = sky.getContext('2d');
-  var SW=0, SH=0, stars=[], sRaf=null;
-  function sizeSky(){
-    var d = Math.min(window.devicePixelRatio||1, 2);
-    SW = window.innerWidth; SH = window.innerHeight;
-    sky.width = Math.round(SW*d); sky.height = Math.round(SH*d);
-    sky.style.width = SW+'px'; sky.style.height = SH+'px';
-    sctx.setTransform(d,0,0,d,0,0);
-    stars = [];
-    var n = Math.max(60, Math.min(180, Math.round(SW*SH/9000)));
-    for (var i=0;i<n;i++){
-      stars.push({x:Math.random()*SW, y:Math.random()*SH, r:Math.random()*1.3+.3,
-        a:Math.random()*.5+.2, sp:Math.random()*.0022+.0005, ph:Math.random()*6.283, w:Math.random()<.55});
+    let W, H;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
     }
-  }
-  function drawSky(t){
-    sctx.clearRect(0,0,SW,SH);
-    for (var i=0;i<stars.length;i++){
-      var s=stars[i];
-      var a=s.a+Math.sin(t*s.sp+s.ph)*s.a*.8;
-      if (a<.02) continue;
-      sctx.beginPath();
-      sctx.fillStyle = s.w ? 'rgba(245,223,176,'+a.toFixed(3)+')' : 'rgba(220,232,255,'+(a*.8).toFixed(3)+')';
-      sctx.arc(s.x,s.y,s.r,0,6.283); sctx.fill();
-    }
-  }
-  function skyLoop(t){ drawSky(t); sRaf=requestAnimationFrame(skyLoop); }
-  sizeSky();
-  if (reduce) drawSky(0); else sRaf=requestAnimationFrame(skyLoop);
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden){ if(sRaf){cancelAnimationFrame(sRaf); sRaf=null;} }
-    else if (!reduce && !sRaf){ sRaf=requestAnimationFrame(skyLoop); }
-  });
+    window.addEventListener("resize", resize);
+    resize();
 
-  /* ================= FOIL ================= */
-  var ticket = document.getElementById('ticket');
-  var inner  = document.getElementById('ticketInner');
-  var canvas = document.getElementById('foil');
-  var ctx    = canvas.getContext('2d');
-  var caption= document.getElementById('caption');
-  var resetBtn=document.getElementById('resetBtn');
-  var live   = document.getElementById('live');
-  var DEFAULT_CAPTION = caption.textContent;
+    // Poetic whispers unlocked by touching the water
+    const whispers = [
+      { text: "“Samandar ki gehraiyon mein bhi ek sukoon hota hai, bilkul tumhari maujoodgi jaisa.”", sub: "1 / 6 • Deep Calm" },
+      { text: "“Wherever the current takes the world, some souls always glow in their own quiet light.”", sub: "2 / 6 • Bioluminescence" },
+      { text: "“Har lehar ke peeche ek khamosh kahani hoti hai, aur har khamoshi mein tumhara zikr.”", sub: "3 / 6 • Midnight Tide" },
+      { text: "“You don't have to chase the stars when you carry an entire ocean of grace within you.”", sub: "4 / 6 • Drift" },
+      { text: "“Raat jitni gehri hoti hai, roshni utni hi khoobsurat lagti hai.”", sub: "5 / 6 • Abyssal Glow" },
+      { text: "“Just breathe, drift, and let the world move slowly for a little while, Sundas.”", sub: "6 / 6 • Sanctuary" }
+    ];
 
-  var dpr=1, cssW=0, cssH=0;
-  var revealed=false, scratching=false, lastPt=null, lastCheck=0;
-  var BRUSH = 46;
+    let whisperIdx = 0;
+    let lastWhisperTime = 0;
 
-  function resizeFoil(){
-    var r = inner.getBoundingClientRect();
-    cssW = r.width; cssH = r.height;
-    dpr = Math.min(window.devicePixelRatio||1, 2);
-    canvas.width  = Math.max(1, Math.round(cssW*dpr));
-    canvas.height = Math.max(1, Math.round(cssH*dpr));
-    if (!revealed) paintFoil();
-  }
+    function triggerWhisper() {
+      const now = Date.now();
+      if (now - lastWhisperTime < 3400) return;
+      lastWhisperTime = now;
 
-  function paintFoil(){
-    if (!cssW || !cssH) return;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0,0,cssW,cssH);
-
-    /* metallic gold base */
-    var g = ctx.createLinearGradient(0,0,cssW,cssH);
-    g.addColorStop(0,'#f8e59a'); g.addColorStop(.22,'#e6c36b'); g.addColorStop(.45,'#c08f33');
-    g.addColorStop(.62,'#f2d67f'); g.addColorStop(.8,'#a97c2a'); g.addColorStop(1,'#e9cb78');
-    ctx.fillStyle = g; ctx.fillRect(0,0,cssW,cssH);
-
-    /* moving sheen band */
-    var s = ctx.createLinearGradient(0,0,cssW*.9,cssH);
-    s.addColorStop(0,'rgba(255,255,255,0)'); s.addColorStop(.35,'rgba(255,255,255,.34)');
-    s.addColorStop(.5,'rgba(255,255,255,0)'); s.addColorStop(.75,'rgba(255,255,255,.18)');
-    s.addColorStop(1,'rgba(255,255,255,0)');
-    ctx.fillStyle = s; ctx.fillRect(0,0,cssW,cssH);
-
-    /* foil speckle texture */
-    var n = Math.floor(cssW*cssH/650);
-    for (var i=0;i<n;i++){
-      var x=Math.random()*cssW, y=Math.random()*cssH, r=Math.random()*1.4+.4;
-      ctx.fillStyle = Math.random()<.5
-        ? 'rgba(255,246,214,'+(Math.random()*.10).toFixed(3)+')'
-        : 'rgba(110,78,22,'+(Math.random()*.10).toFixed(3)+')';
-      ctx.beginPath(); ctx.arc(x,y,r,0,6.283); ctx.fill();
+      whisperBox.classList.add("hidden");
+      setTimeout(() => {
+        const w = whispers[whisperIdx % whispers.length];
+        whisperText.textContent = w.text;
+        whisperSub.textContent = w.sub;
+        whisperBox.classList.remove("hidden");
+        whisperIdx++;
+      }, 450);
     }
 
-    /* dashed inset frame */
-    ctx.strokeStyle='rgba(96,68,18,.6)'; ctx.lineWidth=1.4;
-    ctx.setLineDash([7,6]); ctx.strokeRect(10,10,cssW-20,cssH-20); ctx.setLineDash([]);
+    // Gentle Web Audio Pentatonic Water Chimes
+    let audioCtx = null;
+    let soundOn = false;
+    const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+    let lastNoteTime = 0;
 
-    /* stamp */
-    ctx.save();
-    ctx.translate(cssW/2, cssH/2);
-    ctx.rotate(-0.09);
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle='rgba(88,62,16,.92)';
-    try{ ctx.letterSpacing='4px'; }catch(e){}
-    ctx.font='600 '+Math.round(cssW*.095)+'px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('\u2726 SCRATCH HERE \u2726', 0, -cssH*.16);
-    try{ ctx.letterSpacing='2px'; }catch(e){}
-    ctx.font='600 '+Math.round(cssW*.052)+'px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('FOR DECEMBER 7 LUCK', 0, -cssH*.02);
-    ctx.font='italic 600 '+Math.round(cssW*.068)+'px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('\u2014 For Sundas \u2014', 0, cssH*.11);
-    ctx.restore();
-  }
+    soundToggle.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? "Sound: On" : "Sound: Off";
+      if (soundOn) playChime(0.5);
+    });
 
-  /* scratching */
-  function pt(e){
-    var r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  }
-  function scratchAt(p){
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,1)';
-    ctx.strokeStyle = 'rgba(0,0,0,1)';
-    ctx.lineWidth = BRUSH; ctx.lineCap='round'; ctx.lineJoin='round';
-    if (lastPt){
-      ctx.beginPath(); ctx.moveTo(lastPt.x,lastPt.y); ctx.lineTo(p.x,p.y); ctx.stroke();
-    } else {
-      ctx.beginPath(); ctx.arc(p.x,p.y,BRUSH/2,0,6.283); ctx.fill();
+    function playChime(normY) {
+      if (!soundOn || !audioCtx) return;
+      const now = Date.now();
+      if (now - lastNoteTime < 220) return;
+      lastNoteTime = now;
+
+      const idx = Math.min(scale.length - 1, Math.max(0, Math.floor((1 - normY) * scale.length)));
+      const freq = scale[idx];
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.3);
     }
-    lastPt = p;
-  }
-  function clearedRatio(){
-    var data;
-    try { data = ctx.getImageData(0,0,canvas.width,canvas.height).data; }
-    catch(e){ return 0; }
-    var sw=canvas.width, sh=canvas.height, step=8, cleared=0, total=0;
-    for (var y=0;y<sh;y+=step){
-      for (var x=0;x<sw;x+=step){
-        total++;
-        if (data[(y*sw+x)*4+3] < 120) cleared++;
+
+    // Bioluminescent Plankton Particles
+    const particles = [];
+    const ambientDust = Array.from({ length: 70 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.5,
+      vy: -(Math.random() * 0.35 + 0.1),
+      vx: (Math.random() - 0.5) * 0.25,
+      hue: Math.random() > 0.4 ? 174 : 265,
+      alpha: Math.random() * 0.6 + 0.2
+    }));
+
+    function spawnPlankton(x, y, count = 6) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 2.2 + 0.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.4,
+          r: Math.random() * 2.8 + 1.2,
+          life: 1,
+          decay: Math.random() * 0.015 + 0.008,
+          hue: Math.random() > 0.35 ? 172 : 280
+        });
       }
     }
-    return total ? cleared/total : 0;
-  }
-  function maybeCheck(){
-    var now = performance.now();
-    if (now - lastCheck > 180){ lastCheck = now; check(); }
-  }
-  function check(){
-    if (revealed) return;
-    if (clearedRatio() >= 0.55) reveal();
-  }
 
-  canvas.addEventListener('pointerdown', function(e){
-    if (revealed) return;
-    e.preventDefault();
-    scratching = true;
-    try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
-    lastPt = null;
-    scratchAt(pt(e));
-    maybeCheck();
-  });
-  canvas.addEventListener('pointermove', function(e){
-    if (!scratching || revealed) return;
-    e.preventDefault();
-    scratchAt(pt(e));
-    maybeCheck();
-  });
-  function endScratch(){ scratching=false; lastPt=null; check(); }
-  canvas.addEventListener('pointerup', endScratch);
-  canvas.addEventListener('pointercancel', endScratch);
-  canvas.addEventListener('contextmenu', function(e){ e.preventDefault(); });
-  canvas.addEventListener('dblclick', function(){ reveal(); });
-  canvas.addEventListener('keydown', function(e){
-    if (e.key==='Enter' || e.key===' '){ e.preventDefault(); reveal(); }
-  });
+    // Procedural Jellyfish Entities
+    class Jellyfish {
+      constructor(x, y, scale, hue) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = -0.3;
+        this.scale = scale;
+        this.hue = hue;
+        this.phase = Math.random() * Math.PI * 2;
+        this.tentacles = 7;
+      }
 
-  /* ================= REVEAL / RESET ================= */
-  function reveal(){
-    if (revealed) return;
-    revealed = true;
-    canvas.classList.add('done');
-    inner.classList.add('revealed');
-    setTimeout(function(){ canvas.style.visibility='hidden'; }, 1100);
-    resetBtn.classList.add('show');
-    caption.textContent = '\u2726 Luck unlocked \u2014 now go ace that paper!';
-    live.textContent = 'Foil cleared \u2014 good luck revealed, Sundas!';
-    burst();
-    if (!reduce) setTimeout(burst, 320);
-  }
-  resetBtn.addEventListener('click', function(){
-    revealed = false;
-    inner.classList.remove('revealed');
-    canvas.style.visibility = 'visible';
-    canvas.classList.remove('done');
-    void canvas.offsetWidth;           /* restart fade transition */
-    paintFoil();
-    resetBtn.classList.remove('show');
-    caption.textContent = DEFAULT_CAPTION;
-    live.textContent = 'Gold foil re-coated. Scratch again whenever you like.';
-  });
+      update(pointer) {
+        this.phase += 0.035;
+        const pulse = Math.sin(this.phase);
 
-  /* ================= GOLD CONFETTI ================= */
-  var cc = document.getElementById('confetti'), c2 = cc.getContext('2d');
-  var CW=0, CH=0, pieces=[], cRaf=null;
-  var COLORS=['#f5dfb0','#e8c574','#c9973f','#fff3d6','#d4af37','#b8860b'];
-  function sizeC(){
-    var d=Math.min(window.devicePixelRatio||1,2);
-    CW=window.innerWidth; CH=window.innerHeight;
-    cc.width=Math.round(CW*d); cc.height=Math.round(CH*d);
-    c2.setTransform(d,0,0,d,0,0);
-  }
-  function burst(){
-    var r = ticket.getBoundingClientRect();
-    var ox = r.left + r.width/2, oy = r.top + r.height/2;
-    var n = reduce ? 40 : 170;
-    for (var i=0;i<n;i++){
-      var ang = -Math.PI/2 + (Math.random()-.5)*1.9;
-      var sp  = Math.random()*9+5;
-      pieces.push({
-        x:ox, y:oy,
-        vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp,
-        g:.16+Math.random()*.08,
-        rot:Math.random()*6.283, vr:(Math.random()-.5)*.3,
-        w:Math.random()*7+4, h:Math.random()*4+3,
-        c:COLORS[i%COLORS.length],
-        life:Math.random()*60+90
-      });
+        // Swim impulse on contraction
+        if (pulse > 0.7) {
+          this.vy -= 0.028 * this.scale;
+        }
+
+        // Gentle attraction toward user's touch
+        if (pointer.active) {
+          const dx = pointer.x - this.x;
+          const dy = pointer.y - this.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 30 && dist < 420) {
+            this.vx += (dx / dist) * 0.018;
+            this.vy += (dy / dist) * 0.018;
+          }
+        }
+
+        // Natural upward drift & water drag
+        this.vy -= 0.004;
+        this.vx *= 0.985;
+        this.vy *= 0.985;
+        this.x += this.vx + Math.sin(this.phase * 0.5) * 0.25;
+        this.y += this.vy;
+
+        // Wrap softly around screen edges
+        if (this.y < -120) this.y = H + 100;
+        if (this.y > H + 120) this.y = -100;
+        if (this.x < -100) this.x = W + 100;
+        if (this.x > W + 100) this.x = -100;
+      }
+
+      draw() {
+        const pulse = Math.sin(this.phase);
+        const bellW = (34 + pulse * 6) * this.scale;
+        const bellH = (26 - pulse * 5) * this.scale;
+
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        const tilt = Math.atan2(this.vy, this.vx) + Math.PI / 2;
+        ctx.rotate(tilt * 0.28);
+
+        // Trailing tentacles
+        for (let i = 0; i < this.tentacles; i++) {
+          const offsetX = ((i / (this.tentacles - 1)) - 0.5) * bellW * 1.35;
+          ctx.beginPath();
+          ctx.moveTo(offsetX, 0);
+          const len = (58 + (i % 3) * 18) * this.scale;
+          const wave1 = Math.sin(this.phase - i * 0.6) * 12 * this.scale;
+          const wave2 = Math.cos(this.phase * 0.8 - i) * 16 * this.scale;
+          ctx.bezierCurveTo(
+            offsetX + wave1, len * 0.35,
+            offsetX - wave2, len * 0.7,
+            offsetX + wave1 * 0.8, len
+          );
+          ctx.strokeStyle = `hsla(${this.hue}, 95%, 72%, 0.34)`;
+          ctx.lineWidth = 1.4 * this.scale;
+          ctx.stroke();
+        }
+
+        // Glowing translucent bell
+        const grad = ctx.createRadialGradient(0, -bellH * 0.3, 2, 0, 0, bellW * 1.2);
+        grad.addColorStop(0, `hsla(${this.hue}, 100%, 85%, 0.75)`);
+        grad.addColorStop(0.55, `hsla(${this.hue}, 95%, 62%, 0.32)`);
+        grad.addColorStop(1, `hsla(${this.hue + 35}, 90%, 50%, 0.04)`);
+
+        ctx.shadowColor = `hsla(${this.hue}, 100%, 68%, 0.7)`;
+        ctx.shadowBlur = 22;
+
+        ctx.beginPath();
+        ctx.moveTo(-bellW, 0);
+        ctx.bezierCurveTo(-bellW, -bellH * 1.45, bellW, -bellH * 1.45, bellW, 0);
+        ctx.quadraticCurveTo(0, bellH * 0.28, -bellW, 0);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.restore();
+      }
     }
-    if (!cRaf) cRaf=requestAnimationFrame(cLoop);
-  }
-  function cLoop(){
-    c2.clearRect(0,0,CW,CH);
-    for (var i=pieces.length-1;i>=0;i--){
-      var p=pieces[i];
-      p.vy+=p.g; p.vx*=.992; p.vy*=.995;
-      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life--;
-      if (p.life<=0 || p.y>CH+30){ pieces.splice(i,1); continue; }
-      c2.save();
-      c2.translate(p.x,p.y); c2.rotate(p.rot);
-      c2.globalAlpha = Math.min(1, p.life/50);
-      c2.fillStyle = p.c;
-      c2.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      c2.restore();
+
+    const jellies = [
+      new Jellyfish(W * 0.28, H * 0.45, 1.15, 175),
+      new Jellyfish(W * 0.72, H * 0.35, 0.9, 275),
+      new Jellyfish(W * 0.52, H * 0.68, 1.3, 190),
+      new Jellyfish(W * 0.18, H * 0.75, 0.75, 290),
+      new Jellyfish(W * 0.82, H * 0.65, 0.85, 168)
+    ];
+
+    const pointer = { x: W / 2, y: H / 2, active: false };
+
+    function onInteract(e) {
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      pointer.x = cx;
+      pointer.y = cy;
+      pointer.active = true;
+      spawnPlankton(cx, cy, 5);
+      playChime(cy / H);
+      triggerWhisper();
     }
-    if (pieces.length){ cRaf=requestAnimationFrame(cLoop); }
-    else { cRaf=null; c2.clearRect(0,0,CW,CH); }
-  }
 
-  /* ================= INIT ================= */
-  var rT=null;
-  window.addEventListener('resize', function(){
-    clearTimeout(rT);
-    rT = setTimeout(function(){
-      sizeSky(); if (reduce) drawSky(0);
-      sizeC();
-      resizeFoil();
-    }, 180);
-  }, { passive:true });
+    canvas.addEventListener("pointerdown", onInteract);
+    canvas.addEventListener("pointermove", (e) => {
+      if (e.buttons > 0 || e.pointerType === "touch") {
+        onInteract(e);
+      } else {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        spawnPlankton(e.clientX, e.clientY, 2);
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      pointer.active = false;
+    });
 
-  inner.classList.add('armed');
-  sizeC();
-  resizeFoil();
-  paintFoil();
-  if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(function(){ if (!revealed) paintFoil(); });
-  }
-})();
-</script>
+    function loop() {
+      // Soft motion trail fade
+      ctx.fillStyle = "rgba(2, 11, 20, 0.24)";
+      ctx.fillRect(0, 0, W, H);
+
+      // Ambient deep-sea dust
+      for (const d of ambientDust) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < 0) d.y = H;
+        if (d.x < 0) d.x = W;
+        if (d.x > W) d.x = 0;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${d.hue}, 90%, 75%, ${d.alpha})`;
+        ctx.fill();
+      }
+
+      // Interactive bioluminescent trails
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.96;
+        p.vy *= 0.96;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+        ctx.shadowColor = `hsla(${p.hue}, 100%, 70%, ${p.life})`;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = `hsla(${p.hue}, 100%, 82%, ${p.life})`;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Jellyfish
+      for (const j of jellies) {
+        j.update(pointer);
+        j.draw();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
 </body>
 </html>
