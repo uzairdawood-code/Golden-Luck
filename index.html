@@ -1,430 +1,1027 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abyssal Drift — For Sundas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c070d">
+  <meta name="description" content="A heartbeat and three little notes for Sundas.">
+  <title>Always With You — For Sundas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      color-scheme: dark;
+      --black: #0c070d;
+      --plum: #24101d;
+      --rose: #f2a6b8;
+      --gold: #e6c384;
+      --cream: #fff0e6;
+      --muted: #d6b7c4;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+      --ease: cubic-bezier(.22, .75, .24, 1);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
 
     body {
-      width: 100vw;
-      height: 100svh;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #072638 0%, #020b14 65%, #010408 100%);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: #d8f8ff;
-      user-select: none;
-      -webkit-user-select: none;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 26px 16px 28px;
+      padding: max(26px, env(safe-area-inset-top))
+               max(16px, env(safe-area-inset-right))
+               max(28px, env(safe-area-inset-bottom))
+               max(16px, env(safe-area-inset-left));
+      isolation: isolate;
+      background: radial-gradient(ellipse 760px 660px at 50% 24%, var(--plum), var(--black) 94%);
+      color: var(--cream);
+      font-family: var(--sans);
     }
 
-    canvas#ocean {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 24% 19%, #a5496b11, transparent 46%),
+        radial-gradient(ellipse at 83% 73%, #b7894d0d, transparent 43%);
+    }
+
+    #embers {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      display: block;
-      touch-action: none;
-      cursor: crosshair;
+      z-index: -1;
+      pointer-events: none;
     }
 
-    .hud {
-      position: fixed;
-      top: 22px;
-      left: 22px;
-      right: 22px;
+    .keepsake {
+      width: min(100%, 620px);
+      min-width: 0;
+      display: grid;
+      gap: clamp(16px, 3vw, 24px);
+    }
+
+    .masthead { text-align: center; }
+
+    .eyebrow {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      pointer-events: none;
-      z-index: 10;
+      justify-content: center;
+      gap: .9em;
+      margin: 0;
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .27em;
     }
 
-    .title-block span {
-      display: block;
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #5eead4;
-      opacity: 0.8;
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: clamp(17px, 6vw, 38px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e6c3848a);
     }
 
-    .title-block h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      font-weight: 500;
-      color: #e0fbfc;
-      letter-spacing: 0.03em;
+    .eyebrow::after { transform: scaleX(-1); }
+
+    h1 {
+      margin: .1em 0 .12em;
+      font: 500 clamp(2.85rem, 9.4vw, 5.15rem)/.94 var(--serif);
+      letter-spacing: -.035em;
+      text-wrap: balance;
     }
 
-    .sound-btn {
-      pointer-events: auto;
-      background: rgba(94, 234, 212, 0.08);
-      border: 1px solid rgba(94, 234, 212, 0.3);
-      color: #99f6e4;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.25s ease;
+    h1 em { color: #f6bdcb; font-weight: 500; }
+
+    .subtitle, .hold-help, .local-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
-    .sound-btn:hover {
-      background: rgba(94, 234, 212, 0.18);
-      border-color: #5eead4;
-    }
+    .subtitle { font-size: clamp(.83rem, 2.6vw, .93rem); }
 
-    .whisper-box {
-      position: fixed;
-      bottom: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(90vw, 480px);
+    .heartbeat {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+      padding-top: 6px;
       text-align: center;
+    }
+
+    .orbit {
+      position: relative;
+      isolation: isolate;
+      width: clamp(132px, 37vw, 167px);
+      aspect-ratio: 1;
+      margin: 12px 0 10px;
+    }
+
+    .aura, .orbit-track, .pulse-ring {
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
       pointer-events: none;
-      z-index: 10;
-      transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
-    .whisper-box.hidden {
+    .aura {
+      inset: -35%;
+      background: radial-gradient(circle, #e7779c51 0%, #ae456d26 43%, transparent 70%);
+      opacity: .75;
+      transition: opacity .35s ease;
+    }
+
+    .orbit-track { inset: -8%; border: 1px solid #e6c38435; }
+
+    .orbit-track::before, .orbit-track::after {
+      content: "";
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 11px #e6c384b0;
+    }
+
+    .orbit-track::before { top: 12%; right: 14%; }
+    .orbit-track::after { bottom: 12%; left: 14%; opacity: .55; }
+
+    .pulse-ring {
+      inset: -3%;
+      border: 1px solid #f2a6b8a8;
       opacity: 0;
-      transform: translate(-50%, 10px);
+      animation: idle-ring 4.8s ease-out infinite;
     }
 
-    .whisper-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.3rem, 4vw, 1.65rem);
-      line-height: 1.45;
-      color: #ccfbf1;
-      text-shadow: 0 0 24px rgba(45, 212, 191, 0.65);
+    .pulse-ring.echo { animation-delay: -2.4s; }
+
+    @keyframes idle-ring {
+      0% { transform: scale(.98); opacity: 0; }
+      18% { opacity: .26; }
+      80%, 100% { transform: scale(1.42); opacity: 0; }
     }
 
-    .whisper-sub {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      letter-spacing: 0.18em;
+    .orb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid #f5c0afad;
+      border-radius: 50%;
+      color: #fff0e6;
+      background:
+        radial-gradient(ellipse 85% 58% at 30% 2%, #ffd5dc90, transparent 64%),
+        radial-gradient(circle at 47% 53%, #ab526e, #6c304c 46%, #381729 74%, #190c18);
+      box-shadow:
+        inset 0 1px 9px #ffe1d572,
+        inset 0 -13px 24px #180913b0,
+        0 9px 27px #080408b3,
+        0 0 27px #e984a22e;
+      cursor: pointer;
+      transition: transform .28s var(--ease), box-shadow .28s ease;
+      touch-action: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .orb::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid #ffd2d03b;
+      border-top-color: #ffe8dd78;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .orb-face {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      position: relative;
+      font: 600 clamp(1.64rem, 5.5vw, 2rem)/1 var(--serif);
+      text-shadow: 0 2px 8px #270c1b;
+    }
+
+    .orb-face svg {
+      width: clamp(37px, 10vw, 48px);
+      height: auto;
+      filter: drop-shadow(0 0 10px #ffd3bc70);
+    }
+
+    @media (hover: hover) {
+      .orb:hover { transform: translateY(-2px) scale(1.025); }
+    }
+
+    .orbit:is(.is-held, .is-preview) .orb {
+      transform: scale(1.061);
+      box-shadow:
+        inset 0 1px 12px #ffe1d59c,
+        inset 0 -12px 24px #1809139c,
+        0 9px 27px #080408b3,
+        0 0 46px #f2a6b864;
+    }
+
+    .orbit:is(.is-held, .is-preview) .aura { opacity: 1; }
+
+    .orbit:is(.is-held, .is-preview) .orb-face {
+      animation: heartbeat var(--beat-ms, 1060ms) ease-in-out infinite;
+    }
+
+    .orbit:is(.is-held, .is-preview) .pulse-ring {
+      animation: pulse-out var(--beat-ms, 1060ms) var(--ease) infinite both;
+    }
+
+    .orbit:is(.is-held, .is-preview) .pulse-ring.echo {
+      animation-delay: var(--echo-ms, 230ms);
+    }
+
+    .orbit.is-preview .orb-face, .orbit.is-preview .pulse-ring {
+      animation-iteration-count: 1;
+    }
+
+    @keyframes heartbeat {
+      0%, 16%, 39%, 100% { transform: scale(1); }
+      6% { transform: scale(1.09); }
+      27% { transform: scale(1.055); }
+    }
+
+    @keyframes pulse-out {
+      0% { transform: scale(.98); opacity: 0; }
+      11% { opacity: .65; }
+      100% { transform: scale(1.46); opacity: 0; }
+    }
+
+    .hold-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+
+    .hold-help { font-size: .78rem; }
+
+    .sound {
+      display: inline-flex;
+      align-items: center;
+      gap: .45em;
+      min-height: 44px;
+      padding: .3em .7em;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--gold);
+      font: 600 .71rem/1 var(--sans);
+      cursor: pointer;
+    }
+
+    .sound:hover { background: #e6c38413; }
+    .sound svg { width: 16px; height: 16px; }
+    .sound[aria-pressed="true"] .sound-off,
+    .sound[aria-pressed="false"] .sound-wave { display: none; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(4px, 1.7vw, 9px);
+      width: min(100%, 435px);
+      margin: 0 auto 11px;
+      padding: 4px;
+      border: 1px solid #f2a6b82b;
+      border-radius: 28px;
+      background: #110a13a0;
+    }
+
+    .tab {
+      min-width: 0;
+      min-height: 44px;
+      padding: .55em .35em;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      background: transparent;
+      color: var(--muted);
+      font: 600 clamp(.73rem, 2.7vw, .87rem)/1.25 var(--sans);
+      text-align: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+
+    .tab:hover { color: var(--cream); background: #f2a6b814; }
+
+    .tab[aria-selected="true"] {
+      border-color: #f2a6b865;
+      background: linear-gradient(145deg, #f2a6b834, #e6c38414);
+      color: #ffe2e8;
+      box-shadow: inset 0 1px 0 #ffe6df26, 0 3px 12px #0804083d;
+    }
+
+    .glass {
+      position: relative;
+      min-width: 0;
+      border: 1px solid #f2a6b839;
+      border-radius: 22px;
+      background: linear-gradient(149deg, #452538a1, #211420bb 72%);
+      -webkit-backdrop-filter: blur(13px);
+      backdrop-filter: blur(13px);
+      box-shadow: 0 18px 44px #05030661, inset 0 1px 0 #ffdbdc0f;
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f8c9b47b, transparent);
+      pointer-events: none;
+    }
+
+    .note {
+      min-width: 0;
+      padding: clamp(17px, 4vw, 27px) clamp(17px, 5vw, 35px);
+      border-radius: inherit;
+      overflow-wrap: break-word;
+    }
+
+    .letters.enhanced .glass { display: grid; }
+
+    /* Inactive notes reserve space so the card and bottom button don't jump. */
+    .letters.enhanced .note { grid-area: 1 / 1; }
+    .note[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+    .note.is-current { animation: note-in .42s var(--ease) both; }
+
+    @keyframes note-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .note-label {
+      margin: 0 0 .8em;
+      color: var(--gold);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .16em;
       text-transform: uppercase;
-      color: rgba(153, 246, 228, 0.55);
+    }
+
+    .prose {
+      margin: 0;
+      color: #f8e9ed;
+      font-size: clamp(.89rem, 2.5vw, 1rem);
+      line-height: 1.68;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 11px 0 8px;
+      color: var(--gold);
+      font-size: .66rem;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e6c38464);
+    }
+
+    .divider::after { transform: scaleX(-1); }
+
+    .couplet {
+      margin: 0;
+      color: #f4c4ca;
+      font: italic 600 clamp(1.16rem, 4vw, 1.49rem)/1.24 var(--serif);
+      text-align: center;
+    }
+
+    .couplet span { display: block; }
+
+    .return {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .warmth {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65em;
+      max-width: 100%;
+      min-height: 46px;
+      padding: .65em 1.25em;
+      border: 1px solid #ffdac8;
+      border-radius: 999px;
+      background: linear-gradient(118deg, #f6c3cf, var(--rose) 54%, #f0d19d);
+      color: #331827;
+      box-shadow: 0 7px 23px #ed83a62e;
+      font: 700 .82rem/1.4 var(--sans);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .25s var(--ease), box-shadow .25s ease;
+    }
+
+    .warmth span { font-size: 1.2em; line-height: 1; }
+    .warmth:hover { transform: translateY(-2px); box-shadow: 0 9px 30px #ed83a64d; }
+    .warmth:active { transform: scale(.98); }
+
+    .tally {
+      margin: 3px 0 0;
+      color: #f6d2dc;
+      font-size: .8rem;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .local-note { font-size: .7rem; }
+
+    button:focus-visible, .note:focus-visible {
+      outline: 2px solid #ffdaab;
+      outline-offset: 4px;
+    }
+
+    .note:focus-visible { outline-offset: -4px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit .pulse-ring { display: none; }
+      .orbit .orb, .orbit .orb-face, .note.is-current, .warmth {
+        animation: none !important;
+        transform: none !important;
+      }
+      .orb, .aura, .tab, .warmth { transition: none; }
     }
   </style>
 </head>
+
 <body>
-  <canvas id="ocean"></canvas>
+  <canvas id="embers" aria-hidden="true"></canvas>
 
-  <div class="hud">
-    <div class="title-block">
-      <span>Midnight Sanctuary</span>
-      <h1>For Sundas</h1>
-    </div>
-    <button class="sound-btn" id="soundToggle">Sound: Off</button>
-  </div>
+  <main class="keepsake">
+    <header class="masthead">
+      <p class="eyebrow">FOR SUNDAS</p>
+      <h1>Always <em>With You</em></h1>
+      <p class="subtitle">A little closeness, wherever you are.</p>
+    </header>
 
-  <div class="whisper-box" id="whisperBox">
-    <p class="whisper-text" id="whisperText">Touch the water to wake the light...</p>
-    <div class="whisper-sub" id="whisperSub">Drag anywhere across the deep</div>
-  </div>
+    <section class="heartbeat" aria-label="Heartbeat">
+      <div class="orbit" id="orbit">
+        <span class="aura" aria-hidden="true"></span>
+        <span class="orbit-track" aria-hidden="true"></span>
+        <span class="pulse-ring" aria-hidden="true"></span>
+        <span class="pulse-ring echo" aria-hidden="true"></span>
+
+        <button class="orb" id="hold" type="button" aria-describedby="hold-help" disabled>
+          <span class="orb-face">
+            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="heart-metal" x1="0%" y1="0%" x2="80%" y2="100%">
+                  <stop stop-color="#fff3d9"/>
+                  <stop offset=".52" stop-color="#f8b9c6"/>
+                  <stop offset="1" stop-color="#d9809c"/>
+                </linearGradient>
+              </defs>
+              <path d="M24 41C21 39 5 28.8 5 17.5 5 11.4 9.5 7 15 7c4 0 7.2 2.3 9 5.6C25.8 9.3 29 7 33 7c5.5 0 10 4.4 10 10.5C43 28.8 27 39 24 41Z"
+                    fill="url(#heart-metal)" stroke="#ffe6d0" stroke-opacity=".6"/>
+              <path d="M9.6 17.3c.2-3.1 2.5-5.6 5.6-6.2" fill="none" stroke="#fff1df"
+                    stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <span>Hold Me</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="hold-controls">
+        <p class="hold-help" id="hold-help">Press and hold for a heartbeat. <span>Space or Enter works, too.</span></p>
+        <button class="sound" id="sound" type="button" aria-label="Heartbeat sound" aria-pressed="true" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+            <path class="sound-wave" d="M15 9a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/>
+            <path class="sound-off" d="m16 9 5 6m0-6-5 6"/>
+          </svg>
+          Sound <span id="sound-state" aria-hidden="true">on</span>
+        </button>
+      </div>
+      <noscript><p class="hold-help">Enable JavaScript for the heartbeat. All three notes are below.</p></noscript>
+    </section>
+
+    <section class="letters" id="letters" aria-label="Three notes for Sundas">
+      <div class="tabs" role="tablist" aria-label="Choose a feeling" hidden>
+        <button class="tab" type="button" role="tab" id="tab-miss" aria-controls="miss" aria-selected="true">Miss Me</button>
+        <button class="tab" type="button" role="tab" id="tab-love" aria-controls="love" aria-selected="false" tabindex="-1">Love Me</button>
+        <button class="tab" type="button" role="tab" id="tab-remember" aria-controls="remember" aria-selected="false" tabindex="-1">Remember Me</button>
+      </div>
+
+      <div class="glass">
+        <article class="note" id="miss" role="tabpanel" aria-labelledby="tab-miss">
+          <p class="note-label">01 · Across the distance</p>
+          <p class="prose">Even in the middle of the busiest hours, there is always a quiet space in my day that belongs only to you. Distance never shrinks how much I miss your voice, your presence, and the calm you bring into my world.</p>
+          <div class="divider" aria-hidden="true">✦</div>
+          <p class="couplet" lang="ur-Latn">
+            <span>Tumhari yaad kisi waqt ki mohtaaj nahi,</span>
+            <span>Har khamosh lamhe mein bas tumhara hi ehsaas rehta hai.</span>
+          </p>
+        </article>
+
+        <article class="note" id="love" role="tabpanel" aria-labelledby="tab-love">
+          <p class="note-label">02 · On the ordinary days</p>
+          <p class="prose">You are loved not just on your brightest days, but in your quiet moments, your tired evenings, and every ordinary hour in between. No matter what changes around us, my care for you stays steady and real.</p>
+          <div class="divider" aria-hidden="true">✦</div>
+          <p class="couplet" lang="ur-Latn">
+            <span>Mohabbat lafzon se zyada ehsaas ka naam hai,</span>
+            <span>Aur mere har ehsaas ki ibtida bhi tum ho, inteha bhi tum.</span>
+          </p>
+        </article>
+
+        <article class="note" id="remember" role="tabpanel" aria-labelledby="tab-remember">
+          <p class="note-label">03 · The little things</p>
+          <p class="prose">I remember the little things—the way you speak, the grace in how you carry yourself, and the warmth you leave behind long after a conversation ends. You are unforgettable in ways words can barely hold.</p>
+          <div class="divider" aria-hidden="true">✦</div>
+          <p class="couplet" lang="ur-Latn">
+            <span>Bhool jaane ka sawaal hi paida nahi hota,</span>
+            <span>Tum woh kahani ho jo dil par hamesha ke liye likhi gayi hai.</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="return" id="return" hidden>
+      <button class="warmth" id="warmth" type="button">
+        <span aria-hidden="true">♡</span> Send a Warmth Pulse Back
+      </button>
+      <p class="tally" id="tally" role="status" aria-atomic="true">0 warmth pulses</p>
+      <p class="local-note">Counted in this browser. Nothing is sent.</p>
+    </footer>
+  </main>
 
   <script>
-    const canvas = document.getElementById("ocean");
-    const ctx = canvas.getContext("2d");
-    const whisperBox = document.getElementById("whisperBox");
-    const whisperText = document.getElementById("whisperText");
-    const whisperSub = document.getElementById("whisperSub");
-    const soundToggle = document.getElementById("soundToggle");
+    (() => {
+      "use strict";
 
-    let W, H;
-    function resize() {
-      W = canvas.width = window.innerWidth;
-      H = canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resize);
-    resize();
+      const byId = id => document.getElementById(id);
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Poetic whispers unlocked by touching the water
-    const whispers = [
-      { text: "“Samandar ki gehraiyon mein bhi ek sukoon hota hai, bilkul tumhari maujoodgi jaisa.”", sub: "1 / 6 • Deep Calm" },
-      { text: "“Wherever the current takes the world, some souls always glow in their own quiet light.”", sub: "2 / 6 • Bioluminescence" },
-      { text: "“Har lehar ke peeche ek khamosh kahani hoti hai, aur har khamoshi mein tumhara zikr.”", sub: "3 / 6 • Midnight Tide" },
-      { text: "“You don't have to chase the stars when you carry an entire ocean of grace within you.”", sub: "4 / 6 • Drift" },
-      { text: "“Raat jitni gehri hoti hai, roshni utni hi khoobsurat lagti hai.”", sub: "5 / 6 • Abyssal Glow" },
-      { text: "“Just breathe, drift, and let the world move slowly for a little while, Sundas.”", sub: "6 / 6 • Sanctuary" }
-    ];
+      // Selectable notes, with wrapping arrow keys and Home/End navigation.
+      const letters = byId("letters");
+      const tablist = letters.querySelector('[role="tablist"]');
+      const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+      const notes = tabs.map(tab => byId(tab.getAttribute("aria-controls")));
+      let selected = 0;
 
-    let whisperIdx = 0;
-    let lastWhisperTime = 0;
-
-    function triggerWhisper() {
-      const now = Date.now();
-      if (now - lastWhisperTime < 3400) return;
-      lastWhisperTime = now;
-
-      whisperBox.classList.add("hidden");
-      setTimeout(() => {
-        const w = whispers[whisperIdx % whispers.length];
-        whisperText.textContent = w.text;
-        whisperSub.textContent = w.sub;
-        whisperBox.classList.remove("hidden");
-        whisperIdx++;
-      }, 450);
-    }
-
-    // Gentle Web Audio Pentatonic Water Chimes
-    let audioCtx = null;
-    let soundOn = false;
-    const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
-    let lastNoteTime = 0;
-
-    soundToggle.addEventListener("click", () => {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      soundOn = !soundOn;
-      soundToggle.textContent = soundOn ? "Sound: On" : "Sound: Off";
-      if (soundOn) playChime(0.5);
-    });
-
-    function playChime(normY) {
-      if (!soundOn || !audioCtx) return;
-      const now = Date.now();
-      if (now - lastNoteTime < 220) return;
-      lastNoteTime = now;
-
-      const idx = Math.min(scale.length - 1, Math.max(0, Math.floor((1 - normY) * scale.length)));
-      const freq = scale[idx];
-
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.3);
-    }
-
-    // Bioluminescent Plankton Particles
-    const particles = [];
-    const ambientDust = Array.from({ length: 70 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.8 + 0.5,
-      vy: -(Math.random() * 0.35 + 0.1),
-      vx: (Math.random() - 0.5) * 0.25,
-      hue: Math.random() > 0.4 ? 174 : 265,
-      alpha: Math.random() * 0.6 + 0.2
-    }));
-
-    function spawnPlankton(x, y, count = 6) {
-      for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 2.2 + 0.4;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.4,
-          r: Math.random() * 2.8 + 1.2,
-          life: 1,
-          decay: Math.random() * 0.015 + 0.008,
-          hue: Math.random() > 0.35 ? 172 : 280
+      function selectNote(index, moveFocus = false) {
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
         });
-      }
-    }
 
-    // Procedural Jellyfish Entities
-    class Jellyfish {
-      constructor(x, y, scale, hue) {
-        this.x = x;
-        this.y = y;
-        this.vx = (Math.random() - 0.5) * 0.4;
-        this.vy = -0.3;
-        this.scale = scale;
-        this.hue = hue;
-        this.phase = Math.random() * Math.PI * 2;
-        this.tentacles = 7;
-      }
-
-      update(pointer) {
-        this.phase += 0.035;
-        const pulse = Math.sin(this.phase);
-
-        // Swim impulse on contraction
-        if (pulse > 0.7) {
-          this.vy -= 0.028 * this.scale;
+        if (moveFocus || (index !== selected && notes[selected].contains(document.activeElement))) {
+          tabs[index].focus({ preventScroll: true });
         }
 
-        // Gentle attraction toward user's touch
-        if (pointer.active) {
-          const dx = pointer.x - this.x;
-          const dy = pointer.y - this.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 30 && dist < 420) {
-            this.vx += (dx / dist) * 0.018;
-            this.vy += (dy / dist) * 0.018;
+        notes.forEach((note, i) => {
+          const active = i === index;
+          note.setAttribute("aria-hidden", String(!active));
+          note.classList.toggle("is-current", active);
+          note.tabIndex = active ? 0 : -1;
+        });
+        selected = index;
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectNote(i));
+        tab.addEventListener("keydown", event => {
+          let next;
+          switch (event.key) {
+            case "ArrowLeft":  next = (i - 1 + tabs.length) % tabs.length; break;
+            case "ArrowRight": next = (i + 1) % tabs.length; break;
+            case "Home":       next = 0; break;
+            case "End":        next = tabs.length - 1; break;
+            default: return;
+          }
+          event.preventDefault();
+          selectNote(next, true);
+        });
+      });
+
+      letters.classList.add("enhanced");
+      selectNote(0);
+      tablist.hidden = false;
+
+      // Canvas: reusable glow sprites keep the background and bursts inexpensive.
+      function makeEmberSky(canvas) {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return () => {};
+
+        const range = (min, max) => min + Math.random() * (max - min);
+        const tau = Math.PI * 2;
+        const sprites = ["242,166,184", "230,195,132"].map(rgb => {
+          const image = document.createElement("canvas");
+          image.width = image.height = 48;
+          const brush = image.getContext("2d");
+          const glow = brush.createRadialGradient(24, 24, 0, 24, 24, 24);
+          glow.addColorStop(0, "#fff2dc");
+          glow.addColorStop(.12, `rgba(${rgb},.92)`);
+          glow.addColorStop(.35, `rgba(${rgb},.3)`);
+          glow.addColorStop(1, `rgba(${rgb},0)`);
+          brush.fillStyle = glow;
+          brush.fillRect(0, 0, 48, 48);
+          return image;
+        });
+
+        let width = 0, height = 0, density = 0;
+        let frame = 0, last = null;
+        let ambient = [];
+        const sparks = [];
+
+        function glow(x, y, radius, alpha, tone) {
+          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          ctx.drawImage(sprites[tone], x - radius, y - radius, radius * 2, radius * 2);
+        }
+
+        function paint(now, dt) {
+          ctx.clearRect(0, 0, width, height);
+
+          for (const p of ambient) {
+            p.y -= p.speed * dt;
+            if (p.y < -10) {
+              p.y = height + 10;
+              p.x = range(0, width);
+            }
+            const sway = Math.sin(now * .00065 + p.phase);
+            const shimmer = .72 + .28 * Math.sin(now * .0012 + p.phase);
+            glow(p.x + sway * p.drift, p.y, p.radius, p.alpha * shimmer, p.tone);
+          }
+
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const p = sparks[i];
+            p.age += dt;
+            if (p.age >= p.life) {
+              sparks.splice(i, 1);
+              continue;
+            }
+
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vx *= Math.exp(-1.45 * dt);
+            p.vy -= 11 * dt;
+            const remaining = 1 - p.age / p.life;
+            glow(p.x, p.y, p.radius * (.62 + .38 * remaining),
+                 p.alpha * remaining * (.87 + .13 * Math.cos(20 * p.age + p.phase)), p.tone);
+          }
+
+          ctx.globalAlpha = 1;
+        }
+
+        function fit() {
+          const w = Math.max(1, canvas.clientWidth);
+          const h = Math.max(1, canvas.clientHeight);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (w === width && h === height && dpr === density) return;
+
+          width = w;
+          height = h;
+          density = dpr;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+
+          const count = Math.round(Math.max(32, Math.min(108, w * h / 11500)));
+          ambient = Array.from({ length: count }, () => ({
+            x: range(0, w),
+            y: range(0, h),
+            radius: range(1.9, 7.3),
+            speed: range(3, 13),
+            drift: range(3, 18),
+            alpha: range(.16, .61),
+            phase: range(0, tau),
+            tone: Math.random() < .6 ? 0 : 1
+          }));
+          paint(0, 0);
+        }
+
+        function animate(now) {
+          const dt = last === null ? 0 : Math.min(.05, (now - last) / 1000);
+          last = now;
+          paint(now, dt);
+          frame = requestAnimationFrame(animate);
+        }
+
+        function syncSky() {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          last = null;
+          if (document.hidden || motion.matches) {
+            sparks.length = 0;
+            if (!document.hidden) paint(0, 0);
+          } else {
+            frame = requestAnimationFrame(animate);
           }
         }
 
-        // Natural upward drift & water drag
-        this.vy -= 0.004;
-        this.vx *= 0.985;
-        this.vy *= 0.985;
-        this.x += this.vx + Math.sin(this.phase * 0.5) * 0.25;
-        this.y += this.vy;
+        fit();
+        syncSky();
+        window.addEventListener("resize", fit, { passive: true });
+        document.addEventListener("visibilitychange", syncSky);
+        if (motion.addEventListener) motion.addEventListener("change", syncSky);
+        else if (motion.addListener) motion.addListener(syncSky);
 
-        // Wrap softly around screen edges
-        if (this.y < -120) this.y = H + 100;
-        if (this.y > H + 120) this.y = -100;
-        if (this.x < -100) this.x = W + 100;
-        if (this.x > W + 100) this.x = -100;
+        return (element, count, aroundOrb = false) => {
+          if (motion.matches || document.hidden) return;
+          const rect = element.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+
+          for (let i = 0; i < count; i++) {
+            const angle = (i + Math.random()) / count * tau;
+            const radius = rect.width * range(.41, .52);
+            const speed = range(34, 103);
+            const dx = Math.cos(angle);
+            const dy = Math.sin(angle);
+
+            sparks.push({
+              x: x + (aroundOrb ? dx * radius : range(-rect.width * .36, rect.width * .36)),
+              y: aroundOrb ? y + dy * radius : rect.top + range(0, 12),
+              vx: aroundOrb ? dx * speed : range(-105, 105),
+              vy: aroundOrb ? dy * speed * .55 - 28 : range(-120, -32),
+              radius: range(3.5, 10),
+              alpha: range(.55, 1),
+              phase: range(0, tau),
+              age: 0,
+              life: range(.75, 1.65),
+              tone: i % (aroundOrb ? 5 : 3) === 0 ? 1 : 0
+            });
+          }
+
+          if (sparks.length > 180) sparks.splice(0, sparks.length - 180);
+        };
       }
 
-      draw() {
-        const pulse = Math.sin(this.phase);
-        const bellW = (34 + pulse * 6) * this.scale;
-        const bellH = (26 - pulse * 5) * this.scale;
+      const burst = makeEmberSky(byId("embers"));
 
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        const tilt = Math.atan2(this.vy, this.vx) + Math.PI / 2;
-        ctx.rotate(tilt * 0.28);
+      // Web Audio: a lower "lub" and a shorter, brighter "dub", with
+      // downward pitch sweeps and a little filtered noise for texture.
+      const BEAT_MS = 1060;
+      const ECHO_MS = 230;
+      const AudioEngine = window.AudioContext || window.webkitAudioContext;
+      const soundButton = byId("sound");
+      let soundOn = true;
+      let audio, beatBuffer, voice;
+      let soundRevision = 0;
 
-        // Trailing tentacles
-        for (let i = 0; i < this.tentacles; i++) {
-          const offsetX = ((i / (this.tentacles - 1)) - 0.5) * bellW * 1.35;
-          ctx.beginPath();
-          ctx.moveTo(offsetX, 0);
-          const len = (58 + (i % 3) * 18) * this.scale;
-          const wave1 = Math.sin(this.phase - i * 0.6) * 12 * this.scale;
-          const wave2 = Math.cos(this.phase * 0.8 - i) * 16 * this.scale;
-          ctx.bezierCurveTo(
-            offsetX + wave1, len * 0.35,
-            offsetX - wave2, len * 0.7,
-            offsetX + wave1 * 0.8, len
-          );
-          ctx.strokeStyle = `hsla(${this.hue}, 95%, 72%, 0.34)`;
-          ctx.lineWidth = 1.4 * this.scale;
-          ctx.stroke();
+      function synthesizeBeat(context) {
+        const rate = context.sampleRate;
+        const buffer = context.createBuffer(1, Math.round(rate * BEAT_MS / 1000), rate);
+        const samples = buffer.getChannelData(0);
+
+        function thump(offset, strength, base, sweep, decay) {
+          const first = Math.round(offset * rate);
+          let phase = 0;
+          let noise = 0;
+
+          for (let i = 0; i < .22 * rate && first + i < samples.length; i++) {
+            const t = i / rate;
+            phase += 2 * Math.PI * (base + sweep * Math.exp(-t / .034)) / rate;
+            noise += .035 * (Math.random() * 2 - 1 - noise);
+
+            const attack = 1 - Math.exp(-t / .008);
+            const taper = Math.max(0, Math.min(1, (.22 - t) / .027));
+            const envelope = attack * Math.exp(-t / decay) * taper;
+            const tone = .72 * Math.sin(phase) + .21 * Math.sin(2 * phase)
+                       + .07 * Math.sin(3 * phase) + .28 * noise;
+            samples[first + i] += strength * envelope * tone;
+          }
         }
 
-        // Glowing translucent bell
-        const grad = ctx.createRadialGradient(0, -bellH * 0.3, 2, 0, 0, bellW * 1.2);
-        grad.addColorStop(0, `hsla(${this.hue}, 100%, 85%, 0.75)`);
-        grad.addColorStop(0.55, `hsla(${this.hue}, 95%, 62%, 0.32)`);
-        grad.addColorStop(1, `hsla(${this.hue + 35}, 90%, 50%, 0.04)`);
-
-        ctx.shadowColor = `hsla(${this.hue}, 100%, 68%, 0.7)`;
-        ctx.shadowBlur = 22;
-
-        ctx.beginPath();
-        ctx.moveTo(-bellW, 0);
-        ctx.bezierCurveTo(-bellW, -bellH * 1.45, bellW, -bellH * 1.45, bellW, 0);
-        ctx.quadraticCurveTo(0, bellH * 0.28, -bellW, 0);
-        ctx.fillStyle = grad;
-        ctx.fill();
-
-        ctx.restore();
-      }
-    }
-
-    const jellies = [
-      new Jellyfish(W * 0.28, H * 0.45, 1.15, 175),
-      new Jellyfish(W * 0.72, H * 0.35, 0.9, 275),
-      new Jellyfish(W * 0.52, H * 0.68, 1.3, 190),
-      new Jellyfish(W * 0.18, H * 0.75, 0.75, 290),
-      new Jellyfish(W * 0.82, H * 0.65, 0.85, 168)
-    ];
-
-    const pointer = { x: W / 2, y: H / 2, active: false };
-
-    function onInteract(e) {
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      pointer.x = cx;
-      pointer.y = cy;
-      pointer.active = true;
-      spawnPlankton(cx, cy, 5);
-      playChime(cy / H);
-      triggerWhisper();
-    }
-
-    canvas.addEventListener("pointerdown", onInteract);
-    canvas.addEventListener("pointermove", (e) => {
-      if (e.buttons > 0 || e.pointerType === "touch") {
-        onInteract(e);
-      } else {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-        spawnPlankton(e.clientX, e.clientY, 2);
-      }
-    });
-    window.addEventListener("pointerup", () => {
-      pointer.active = false;
-    });
-
-    function loop() {
-      // Soft motion trail fade
-      ctx.fillStyle = "rgba(2, 11, 20, 0.24)";
-      ctx.fillRect(0, 0, W, H);
-
-      // Ambient deep-sea dust
-      for (const d of ambientDust) {
-        d.x += d.vx;
-        d.y += d.vy;
-        if (d.y < 0) d.y = H;
-        if (d.x < 0) d.x = W;
-        if (d.x > W) d.x = 0;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${d.hue}, 90%, 75%, ${d.alpha})`;
-        ctx.fill();
+        thump(.008, 1, 53, 36, .057);
+        thump(ECHO_MS / 1000, .69, 64, 32, .043);
+        return buffer;
       }
 
-      // Interactive bioluminescent trails
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.96;
-        p.vy *= 0.96;
-        p.life -= p.decay;
-        if (p.life <= 0) {
-          particles.splice(i, 1);
-          continue;
+      function stopSound() {
+        soundRevision++;
+        if (!voice) return;
+        const { context, source, level } = voice;
+        voice = null;
+        const now = context.currentTime;
+        const volume = level.gain.value;
+        level.gain.cancelScheduledValues(now);
+        level.gain.setValueAtTime(volume, now);
+        level.gain.linearRampToValueAtTime(0, now + .04);
+        source.stop(now + .05);
+      }
+
+      function playSound(press = null) {
+        if (!AudioEngine || !soundOn) return;
+        stopSound();
+        const revision = soundRevision;
+
+        try {
+          if (!audio || audio.state === "closed") {
+            audio = new AudioEngine();
+            beatBuffer = synthesizeBeat(audio);
+          }
+
+          const context = audio;
+          const start = () => {
+            if (revision !== soundRevision || !soundOn || document.hidden ||
+                context.state !== "running" || (press && held !== press)) return;
+
+            const source = context.createBufferSource();
+            const level = context.createGain();
+            const now = context.currentTime;
+            const playing = { context, source, level };
+
+            source.buffer = beatBuffer;
+            source.loop = Boolean(press);
+            level.gain.setValueAtTime(0, now);
+            level.gain.linearRampToValueAtTime(.24, now + .018);
+            source.connect(level);
+            level.connect(context.destination);
+            source.onended = () => {
+              source.disconnect();
+              level.disconnect();
+              if (voice === playing) voice = null;
+            };
+            source.start(now);
+            voice = playing;
+            if (press) press.played = true;
+          };
+
+          if (context.state === "running") start();
+          else context.resume().then(start).catch(() => {});
+        } catch {
+          // The visual heartbeat is still available if audio is blocked.
         }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-        ctx.shadowColor = `hsla(${p.hue}, 100%, 70%, ${p.life})`;
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = `hsla(${p.hue}, 100%, 82%, ${p.life})`;
-        ctx.fill();
-        ctx.shadowBlur = 0;
       }
 
-      // Jellyfish
-      for (const j of jellies) {
-        j.update(pointer);
-        j.draw();
+      // Pointer capture, keyboard holds, and a one-beat fallback for virtual clicks.
+      const orbit = byId("orbit");
+      const orb = byId("hold");
+      orbit.style.setProperty("--beat-ms", `${BEAT_MS}ms`);
+      orbit.style.setProperty("--echo-ms", `${ECHO_MS}ms`);
+
+      let held = null;
+      let beatTimer = 0, echoTimer = 0, previewTimer = 0;
+      let touchRetryUntil = 0;
+
+      function clearPreview() {
+        clearTimeout(previewTimer);
+        orbit.classList.remove("is-preview");
       }
 
-      requestAnimationFrame(loop);
-    }
+      function emitPair() {
+        burst(orb, 14, true);
+        clearTimeout(echoTimer);
+        echoTimer = setTimeout(() => {
+          if (held) burst(orb, 8, true);
+        }, ECHO_MS);
+      }
 
-    loop();
+      function beginHold(press) {
+        if (held) return;
+        clearPreview();
+        touchRetryUntil = 0;
+        held = press;
+        orbit.classList.add("is-held");
+        emitPair();
+        beatTimer = setInterval(emitPair, BEAT_MS);
+        playSound(press);
+      }
+
+      function endHold() {
+        if (!held) return;
+        const pointer = held.pointer;
+        held = null;
+        clearInterval(beatTimer);
+        clearTimeout(echoTimer);
+        orbit.classList.remove("is-held");
+        if (pointer != null && orb.hasPointerCapture(pointer)) {
+          orb.releasePointerCapture(pointer);
+        }
+        stopSound();
+      }
+
+      orb.addEventListener("pointerdown", event => {
+        if (held || event.button !== 0 || !event.isPrimary) return;
+        beginHold({ pointer: event.pointerId, played: false });
+        try { orb.setPointerCapture(event.pointerId); } catch {}
+      });
+
+      function finishPointer(event) {
+        if (!held || held.pointer !== event.pointerId) return;
+        // If the first touch couldn't unlock sound, retry on its subsequent click.
+        if (event.type === "pointerup" && event.pointerType !== "mouse" && !held.played) {
+          touchRetryUntil = performance.now() + 750;
+        }
+        endHold();
+      }
+
+      window.addEventListener("pointerup", finishPointer);
+      window.addEventListener("pointercancel", finishPointer);
+      orb.addEventListener("lostpointercapture", finishPointer);
+      orb.addEventListener("contextmenu", event => event.preventDefault());
+
+      const isHoldKey = key => key === " " || key === "Enter";
+
+      orb.addEventListener("keydown", event => {
+        if (!isHoldKey(event.key)) return;
+        event.preventDefault();
+        if (!event.repeat) beginHold({ key: event.key, played: false });
+      });
+
+      orb.addEventListener("keyup", event => {
+        if (!isHoldKey(event.key)) return;
+        event.preventDefault();
+        if (held && held.key === event.key) endHold();
+      });
+
+      orb.addEventListener("blur", () => {
+        if (held && held.key) endHold();
+      });
+
+      orb.addEventListener("click", event => {
+        const retry = touchRetryUntil > performance.now();
+        touchRetryUntil = 0;
+        if (held || (event.detail !== 0 && !retry)) return;
+
+        clearPreview();
+        orbit.classList.add("is-preview");
+        burst(orb, 18, true);
+        playSound();
+        previewTimer = setTimeout(clearPreview, BEAT_MS + ECHO_MS + 30);
+      });
+
+      function cancelHeartbeat() {
+        touchRetryUntil = 0;
+        endHold();
+        clearPreview();
+        stopSound();
+      }
+
+      window.addEventListener("blur", cancelHeartbeat);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) cancelHeartbeat();
+      });
+
+      if (AudioEngine) {
+        soundButton.hidden = false;
+        soundButton.addEventListener("click", () => {
+          soundOn = !soundOn;
+          soundButton.setAttribute("aria-pressed", String(soundOn));
+          byId("sound-state").textContent = soundOn ? "on" : "off";
+          if (soundOn) playSound(held);
+          else stopSound();
+        });
+      }
+
+      orb.disabled = false;
+
+      // The tally is local only. If storage is blocked, it still works for this visit.
+      const storageKey = "always-with-you.sundas.warmth.v1";
+      const warmth = byId("warmth");
+      const tally = byId("tally");
+      let count = 0;
+
+      try {
+        const saved = Number(localStorage.getItem(storageKey));
+        if (Number.isSafeInteger(saved) && saved >= 0) count = saved;
+      } catch {}
+
+      function updateTally() {
+        tally.textContent = `${count.toLocaleString()} warmth ${count === 1 ? "pulse" : "pulses"}`;
+      }
+
+      warmth.addEventListener("click", () => {
+        if (count < Number.MAX_SAFE_INTEGER) count++;
+        updateTally();
+        try { localStorage.setItem(storageKey, String(count)); } catch {}
+        burst(warmth, 40);
+      });
+
+      updateTally();
+      byId("return").hidden = false;
+    })();
   </script>
 </body>
 </html>
